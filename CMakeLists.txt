@@ -44,3 +44,8 @@ elseif(SANITIZER STREQUAL "TSAN")
         target_link_options(inferyr PRIVATE -fsanitize=thread,undefined)
     endif()
 endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
