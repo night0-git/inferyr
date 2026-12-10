@@ -12,14 +12,14 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 include(FetchContent)
 
 FetchContent_Declare(
-    thread_pool
-    GIT_REPOSITORY https://github.com/night0-git/thread-pool.git
+    threadning
+    GIT_REPOSITORY https://github.com/night0-git/threadning.git
     GIT_TAG main
 )
-FetchContent_MakeAvailable(thread_pool)
+FetchContent_MakeAvailable(threadning)
 
 add_executable(inferyr src/main.cpp)
-target_link_libraries(inferyr PRIVATE thread_pool::thread_pool)
+target_link_libraries(inferyr PRIVATE threadning::threadning)
 
 set(SANITIZER "" CACHE STRING "Sanitizer to use: ASAN, TSAN, or empty")
 set_property(CACHE SANITIZER PROPERTY STRINGS "" "ASAN" "TSAN")
