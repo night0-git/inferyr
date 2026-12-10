@@ -15,9 +15,16 @@ file(
 )
 
 if(TEST_FILES)
-    add_executable(unit_tests ${TEST_FILES})
-    target_link_libraries(unit_tests PRIVATE Catch2::Catch2WithMain)
+    add_executable(inferyr_tests ${TEST_FILES})
+    target_include_directories(inferyr_tests PRIVATE "${PROJECT_SOURCE_DIR}/src")
+    target_link_libraries(
+        inferyr_tests
+        PRIVATE
+            inferyr::inferyr
+            Catch2::Catch2WithMain
+            inferyr_options
+    )
 
     include(Catch)
-    catch_discover_tests(unit_tests)
+    catch_discover_tests(inferyr_tests)
 endif()
