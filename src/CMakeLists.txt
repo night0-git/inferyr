@@ -1,5 +1,7 @@
 add_library(inferyr
     engine.cpp
+    config.cpp
+    encoding/byte_level_bpe.cpp
 )
 add_library(inferyr::inferyr ALIAS inferyr)
 
