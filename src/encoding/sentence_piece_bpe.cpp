@@ -1,7 +1,8 @@
 #include "encoding/encoding.h"
 #include <limits>
 
-std::vector<int> SentencePieceTokenizer::encode(std::string_view text, bool string_begin, bool string_end) const {
+std::vector<int> SentencePieceTokenizer::encode(std::string_view text, bool string_begin,
+                                                bool string_end) const {
     if (text.empty()) {
         return std::vector<int>();
     }
@@ -36,7 +37,7 @@ std::vector<int> SentencePieceTokenizer::encode(std::string_view text, bool stri
         } else {
             // Fallback: encode each byte as a token
             for (char c : buffer) {
-                if(auto it = string_to_id.find(std::string{c}); it != string_to_id.end()) {
+                if (auto it = string_to_id.find(std::string{c}); it != string_to_id.end()) {
                     tokens.push_back(it->second);
                 }
             }

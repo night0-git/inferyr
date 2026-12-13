@@ -1,13 +1,13 @@
 #pragma once
 
 #include "config.h"
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <vector>
-#include <array>
 
 // Byte-level BPE (for QWEN 3 and several other modern models)
 class Tokenizer {

@@ -6,7 +6,8 @@ static uint64_t pack_pair(int left, int right) {
     return hi | lo;
 }
 
-void Tokenizer::encode_regular_piece(std::string_view piece, std::vector<int>& output_tokens) const {
+void Tokenizer::encode_regular_piece(std::string_view piece,
+                                     std::vector<int>& output_tokens) const {
     std::vector<int> ids;
     for (unsigned char b : piece) {
         ids.push_back(byte_to_id[b]);
@@ -39,8 +40,7 @@ void Tokenizer::encode_regular_piece(std::string_view piece, std::vector<int>& o
         // pair.
         int write = 0;
         for (int read = 0; read < ids.size();) {
-            if (read < ids.size() - 1 && ids[read] == best_left &&
-                ids[read + 1] == best_right) {
+            if (read < ids.size() - 1 && ids[read] == best_left && ids[read + 1] == best_right) {
                 ids[write++] = best_merged;
                 read += 2;
             } else {
