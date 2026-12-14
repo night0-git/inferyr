@@ -27,10 +27,12 @@ class Tokenizer {
     const Config::ModelConfig config;
 
   private:
-    // Encode a slice of regular text (as opposed to special tokens defined in `special_tokens_id`).
-    void encode_regular(std::string_view slice, std::vector<int>& output_tokens) const;
-    // Encode a single piece after pre-tokenizing and add to output.
-    void encode_regular_piece(std::string_view piece, std::vector<int>& output_tokens) const;
+    // Encode regular text stripped of strings in `special_tokens_id`.
+    std::vector<int> encode_regular(std::string_view regular_text) const;
+    // Divide a slice of regular text.
+    std::vector<std::string_view> pre_tokenize(std::string_view regular_text) const;
+    // Tokenize pieces produced by pre-tokenization, with merge rules applied.
+    std::vector<int> piece_ids(std::string_view piece) const;
 };
 
 // Note: Currently not used - this was an accidental implementation when I referenced the llama2.c

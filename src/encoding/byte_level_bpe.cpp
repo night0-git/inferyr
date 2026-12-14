@@ -6,8 +6,11 @@ static uint64_t pack_pair(int left, int right) {
     return hi | lo;
 }
 
-void Tokenizer::encode_regular_piece(std::string_view piece,
-                                     std::vector<int>& output_tokens) const {
+static void append_tokens(std::vector<int>& tokens, std::vector<int>&& new_tokens) {
+    tokens.insert(tokens.end(), new_tokens.begin(), new_tokens.end());
+}
+
+std::vector<int> Tokenizer::piece_ids(std::string_view piece) const {
     std::vector<int> ids;
     for (unsigned char b : piece) {
         ids.push_back(byte_to_id[b]);
@@ -51,11 +54,20 @@ void Tokenizer::encode_regular_piece(std::string_view piece,
         ids.resize(write);
     }
 
-    output_tokens.insert(output_tokens.end(), ids.begin(), ids.end());
+    return ids;
 }
 
-void Tokenizer::encode_regular(std::string_view slice, std::vector<int>& output_tokens) const {
+std::vector<std::string_view> Tokenizer::pre_tokenize(std::string_view regular_text) const {
     // TODO: Separate into pieces using custom regex
+}
+
+std::vector<int> Tokenizer::encode_regular(std::string_view regular_text) const {
+    std::vector<int> tokens;
+    std::vector<std::string_view> pieces = pre_tokenize(regular_text);
+    for (auto p : pieces) {
+        append_tokens(tokens, piece_ids(p));
+    }
+    return tokens;
 }
 
 std::vector<int> Tokenizer::encode(std::string_view text) const {
@@ -88,13 +100,13 @@ std::vector<int> Tokenizer::encode(std::string_view text) const {
 
         // No more special piece, encode the rest.
         if (best_id == -1) {
-            encode_regular_piece(text.substr(cursor), tokens);
+            append_tokens(tokens, encode_regular(text.substr(cursor)));
             break;
         }
 
         // Consume the regular text.
         if (best_pos > cursor) {
-            encode_regular_piece(text.substr(cursor, best_pos - cursor), tokens);
+            append_tokens(tokens, encode_regular(text.substr(cursor, best_pos - cursor)));
         }
 
         // Consume the special piece.
