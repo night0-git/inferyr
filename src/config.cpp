@@ -1,7 +1,7 @@
 #include "config.h"
 
 namespace Config {
-static ModelConfig load(std::string_view path) {}
+ModelConfig ModelConfig::load(std::string_view path) {}
 
 std::unordered_map<uint64_t, MergeRule> Merges::load(std::string_view path) {}
 } // namespace Config

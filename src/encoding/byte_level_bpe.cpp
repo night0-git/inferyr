@@ -1,14 +1,18 @@
 #include "encoding.h"
 
-static uint64_t pack_pair(int left, int right) {
+namespace {
+
+uint64_t pack_pair(int left, int right) {
     auto hi = static_cast<uint64_t>(left) << 32;
     auto lo = static_cast<uint64_t>(right);
     return hi | lo;
 }
 
-static void append_tokens(std::vector<int>& tokens, std::vector<int>&& new_tokens) {
+void append_tokens(std::vector<int>& tokens, std::vector<int>&& new_tokens) {
     tokens.insert(tokens.end(), new_tokens.begin(), new_tokens.end());
 }
+
+} // namespace
 
 std::vector<int> Tokenizer::piece_ids(std::string_view piece) const {
     std::vector<int> ids;
